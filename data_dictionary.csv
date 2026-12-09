@@ -1,0 +1,51 @@
+﻿table_name,column_name,observed_data_type,nullable_in_source,null_count,description
+cities,city_id,int64,No,0,Unique identifier for a city.
+cities,city_name,object,No,0,City name.
+cities,state,object,No,0,State or union territory associated with the city.
+cities,region,object,No,0,Business region assigned to the city.
+cities,has_express,int64,No,0,Flag indicating whether Express delivery is available in the city.
+customers,customer_id,int64,No,0,Unique identifier for a customer.
+customers,customer_name,object,No,0,Customer display name in the simulated dataset.
+customers,gender,object,No,0,Customer gender category as supplied in the dataset.
+customers,age_group,object,No,0,Customer age band.
+customers,city_id,int64,No,0,City key associated with the customer.
+customers,signup_date,object,No,0,Customer registration date.
+customers,acquisition_channel,object,No,0,Channel attributed to customer acquisition.
+orders,order_id,int64,No,0,Unique identifier for an order.
+orders,customer_id,int64,No,0,Customer who placed the order.
+orders,order_datetime,object,No,0,Timestamp when the order was placed.
+orders,delivery_type,object,No,0,"Delivery service type, including Express and Standard."
+orders,delivered_datetime,object,Yes,1335,Timestamp when the order was delivered; blank for cancelled orders in the supplied file.
+orders,order_status,object,No,0,"Order lifecycle status, including Delivered, Cancelled, and Returned."
+orders,payment_mode,object,No,0,Payment method recorded for the order.
+orders,order_value,float64,No,0,Order-level value supplied in the dataset.
+order_items,order_item_id,int64,No,0,Unique identifier for an order line.
+order_items,order_id,int64,No,0,Parent order identifier.
+order_items,product_id,int64,No,0,Product purchased or fulfilled on the order line.
+order_items,quantity,int64,No,0,Quantity recorded for the order line.
+order_items,unit_price,float64,No,0,Unit price recorded for the order line.
+order_items,item_status,object,No,0,"Order-line fulfilment status, including Fulfilled and Out of Stock."
+order_items,substituted_from_product_id,float64,Yes,58075,Optional reference to the original product when a substitute was supplied; blank when no substitution is recorded.
+products,product_id,int64,No,0,Unique identifier for a product.
+products,product_name,object,No,0,Product display name.
+products,category,object,No,0,Product category.
+products,brand_type,object,No,0,"Product brand classification, including Branded, Generic, and 1mg Own Brand."
+products,composition,object,Yes,54,Product composition text; missing for some products.
+products,mrp,float64,No,0,Maximum retail price supplied for the product.
+products,selling_price,float64,No,0,Catalogue selling price supplied for the product.
+products,requires_rx,int64,No,0,Flag indicating whether a prescription is required.
+lab_bookings,booking_id,int64,No,0,Unique identifier for a diagnostic booking.
+lab_bookings,customer_id,int64,No,0,Customer associated with the booking.
+lab_bookings,test_id,int64,No,0,Diagnostic test identifier.
+lab_bookings,phlebotomist_id,int64,No,0,Assigned phlebotomist identifier.
+lab_bookings,booking_datetime,object,No,0,Timestamp when the diagnostic booking was created.
+lab_bookings,collection_status,object,No,0,"Collection outcome, including Collected, Missed, and Rescheduled."
+lab_bookings,booking_amount,float64,No,0,Booking amount recorded in the dataset.
+lab_tests,test_id,int64,No,0,Unique identifier for a diagnostic test.
+lab_tests,test_name,object,No,0,Diagnostic test display name.
+lab_tests,test_category,object,No,0,"Test category, including Fever Panel."
+lab_tests,price,float64,No,0,Catalogue price supplied for the test.
+phlebotomists,phlebotomist_id,int64,No,0,Unique identifier for a phlebotomist.
+phlebotomists,phlebotomist_name,object,No,0,Phlebotomist display name.
+phlebotomists,city_id,int64,No,0,City assigned to the phlebotomist; used to determine laboratory city.
+phlebotomists,joining_date,object,No,0,Phlebotomist joining date.
